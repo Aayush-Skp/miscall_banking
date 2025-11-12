@@ -14,11 +14,12 @@ MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAn5EZNMw/FomT7/jUC/VdKm/Sk/LF4nwZU2ad
 -----END PUBLIC KEY-----''';
 
 class Encrytion {
-  encrytp({required String callerId}) async {
+  encrytp({required String callerId, required String phone}) async {
     _currentKey = _prodKey;
     String caller = callerId;
 
-    String receiver = '9820499111';
+    // String receiver = '9820499111';
+    String receiver = phone;
     String baseUrl = 'https://ismart.devanasoft.com.np/missedcallbanking';
 
     String callerData = await _generatePayload(data: caller);
