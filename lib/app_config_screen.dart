@@ -15,10 +15,25 @@ class _AppConfigScreenState extends State<AppConfigScreen> {
   final TextEditingController _phoneController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _loadInitialValues();
+  }
+
+  @override
   void dispose() {
     _titleController.dispose();
     _phoneController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadInitialValues() async {
+    final title = await SharedConfig.getTitle();
+    final phone = await SharedConfig.getPhone();
+    if (mounted) {
+      _titleController.text = title;
+      _phoneController.text = phone;
+    }
   }
 
   void _saveConfig() async {
@@ -39,9 +54,10 @@ class _AppConfigScreenState extends State<AppConfigScreen> {
           ),
         );
       }
-      Navigator.push(
+      Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (context) => const Example()),
+        (route) => false,
       );
     }
   }

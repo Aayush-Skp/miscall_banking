@@ -52,6 +52,7 @@ class _ExampleState extends State<Example> {
     print('Intializing');
     setConfig();
     WakelockPlus.enable();
+    requestAndroidPermission();
     if (Platform.isIOS) setStream();
   }
 
@@ -62,6 +63,16 @@ class _ExampleState extends State<Example> {
     setState(() {
       title = savedTitle;
       phoneNumber = savedPhone;
+    });
+  }
+
+  void requestAndroidPermission() async {
+    bool temp = await requestPermission();
+    setState(() {
+      granted = temp;
+      if (granted) {
+        setStream();
+      }
     });
   }
 
@@ -87,8 +98,19 @@ class _ExampleState extends State<Example> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        // automaticallyImplyLeading: false,
         elevation: 0,
-        title: const Text('iSmart - Missed Call Banking'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/ismart_logo_only.png',
+              height: kToolbarHeight * 0.6,
+              fit: BoxFit.contain,
+            ),
+            const Text('iSmart - Missed Call Banking'),
+          ],
+        ),
         centerTitle: true,
       ),
       body: Column(
@@ -98,7 +120,7 @@ class _ExampleState extends State<Example> {
               TitlePhoneCard(title: title, phoneNumber: phoneNumber),
             ],
           ),
-          // const BouncingLine(),
+          const BouncingLine(),
           Expanded(
             child: Center(
               child: Column(
